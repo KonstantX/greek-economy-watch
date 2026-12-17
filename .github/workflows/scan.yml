@@ -1,0 +1,111 @@
+name: scan
+
+# Rebuilds the board and publishes it to GitHub Pages.
+#
+# GitHub's cron is best-effort: runs are often 5-15 minutes late and are
+# occasionally skipped when the service is busy. For economic news that is
+# fine - treat "live" as "within about 45 minutes", not to the minute.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: write           # for the keepalive commit
+  pages: write
+  id-token: write
+
+# Never let two runs publish at once; let an in-flight run finish rather
+# than cancelling it, so a half-built board is never deployed.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      # Carry the "new since last scan" marks between runs. Each run writes a
+      # fresh cache and restores the most recent one; a miss degrades to
+      # nothing being marked new, which is harmless.
+      - name: Restore seen-stories state
+        uses: actions/cache@v4
+        with:
+          path: state.json
+          key: gscan-state-${{ github.run_id }}
+          restore-keys: gscan-state-
+
+      # Runs BEFORE the scan so a feed that blocks cloud IPs is visible in the
+      # log even if the scan itself goes on to publish a thin board. Google
+      # News in particular rate-limits datacenter ranges harder than homes and
+      # offices, and it is our only route to Kathimerini and Capital.gr.
+      - name: Check source health
+        run: |
+          python gscan.py --check | tee health.txt
+          echo '### Source health' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat health.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Scan
+        # Summaries are published deliberately. The page is public but carries
+        # noindex and a robots.txt, and it is a personal research tool with no
+        # institutional branding - so the feed summaries stay in.
+        # To publish headlines and links only, add --no-summaries here.
+        run: python gscan.py --since 7d
+
+      - name: Report what was built
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("out/data.json", encoding="utf-8"))
+          ok = sum(1 for s in d["sources"].values() if s["status"] in ("ok", "cached"))
+          print(f"### Board\n")
+          print(f"- **{len(d['items'])}** stories over {d['window_days']} days")
+          print(f"- **{sum(1 for i in d['items'] if i.get('is_new'))}** new since last run")
+          print(f"- **{ok}/{len(d['sources'])}** sources healthy")
+          if d.get("warnings"):
+              print("\n<details><summary>Warnings</summary>\n")
+              for w in d["warnings"]:
+                  print(f"- {w}")
+              print("\n</details>")
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+      # GitHub disables scheduled workflows after 60 days without a commit.
+      # One tiny commit a day keeps the schedule alive; the `git diff` check
+      # means the other 47 runs push nothing.
+      - name: Daily keepalive
+        run: |
+          date -u +%F > .last-run
+          if ! git diff --quiet .last-run; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .last-run
+            git commit -m "keepalive $(date -u +%F)"
+            git push
+          fi
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

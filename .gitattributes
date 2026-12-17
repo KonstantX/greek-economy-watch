@@ -1,0 +1,8 @@
+# Everything is LF in the repository. This is not cosmetic: scan.yml contains
+# a shell heredoc, and CRLF would leave a trailing \r on the terminator so the
+# heredoc never closes on the Ubuntu runner. It would also make .last-run look
+# changed on every run, defeating the once-a-day keepalive check.
+* text=auto eol=lf
+
+# Batch files are the exception - Windows needs CRLF in these.
+*.cmd text eol=crlf

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Greek Economy Watch</title>
+<style>
+  :root{
+    --bg:#f7f5f1; --panel:#fffefb; --ink:#14171c; --muted:#6a7280; --faint:#9aa1ab;
+    --rule:#e2ded6; --accent:#15467a; --accent-soft:#e8eef6;
+    --new:#0d7a4f; --new-soft:#e2f3ea; --warn:#9a5b10; --warn-soft:#fbf0dd;
+    --shadow:0 1px 2px rgba(20,23,28,.05), 0 8px 24px -16px rgba(20,23,28,.18);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#111317; --panel:#181b20; --ink:#e8e9ec; --muted:#9aa1ab; --faint:#6a7280;
+      --rule:#272b32; --accent:#7fb0e8; --accent-soft:#1b2634;
+      --new:#5bc495; --new-soft:#15291f; --warn:#d8a257; --warn-soft:#2a2113;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:28px 20px 80px}
+
+  header{border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:6px}
+  .masthead{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  h1{font-family:var(--serif); font-size:30px; font-weight:600; letter-spacing:-.01em; margin:0}
+  h1 span{color:var(--muted); font-weight:400}
+  .status{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted);
+          font-family:var(--mono)}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--new);
+       box-shadow:0 0 0 0 rgba(13,122,79,.5); animation:pulse 2.4s infinite}
+  .dot.off{background:var(--faint); animation:none}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(13,122,79,.45)}
+    70%{box-shadow:0 0 0 7px rgba(13,122,79,0)}
+    100%{box-shadow:0 0 0 0 rgba(13,122,79,0)}
+  }
+  @media (prefers-reduced-motion:reduce){ .dot{animation:none} }
+
+  .meta{display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--muted);
+        padding:10px 0 16px; border-bottom:1px solid var(--rule)}
+  .meta b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
+
+  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:18px 0 10px}
+  input[type=search]{
+    flex:1 1 230px; min-width:180px; padding:8px 12px; font:inherit; font-size:14px;
+    color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:7px;
+  }
+  input[type=search]:focus{outline:2px solid var(--accent); outline-offset:-1px}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px}
+  .chip{
+    font-size:12.5px; padding:4px 11px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--rule); background:var(--panel); color:var(--muted);
+    white-space:nowrap; user-select:none;
+  }
+  .chip:hover{border-color:var(--accent); color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--accent); border-color:var(--accent); color:#fff}
+  .chip .n{opacity:.6; font-variant-numeric:tabular-nums; margin-left:4px}
+
+  .day{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+       color:var(--faint); margin:26px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--rule)}
+  .day:first-of-type{margin-top:10px}
+
+  article{
+    background:var(--panel); border:1px solid var(--rule); border-radius:9px;
+    padding:13px 15px; margin-bottom:8px; box-shadow:var(--shadow);
+    display:grid; grid-template-columns:62px 1fr; gap:14px; align-items:start;
+  }
+  article.is-new{border-left:3px solid var(--new); padding-left:13px}
+  .time{font-family:var(--mono); font-size:12px; color:var(--muted); padding-top:2px;
+        font-variant-numeric:tabular-nums; white-space:nowrap}
+  .time.approx{color:var(--warn)}
+  .title{font-family:var(--serif); font-size:17.5px; line-height:1.35; margin:0 0 5px}
+  .title a{color:inherit; text-decoration:none}
+  .title a:hover{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px}
+  .summary{font-size:13.5px; color:var(--muted); margin:0 0 7px;
+           display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .tags{display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:11.5px}
+  .tag{padding:2px 8px; border-radius:4px; background:var(--accent-soft); color:var(--accent);
+       font-weight:500}
+  .pub{color:var(--faint); font-family:var(--mono); font-size:11px}
+  .badge{padding:2px 7px; border-radius:4px; font-weight:600; font-size:10.5px;
+         letter-spacing:.04em; text-transform:uppercase}
+  .badge.new{background:var(--new-soft); color:var(--new)}
+  .badge.approx{background:var(--warn-soft); color:var(--warn)}
+
+  .empty{text-align:center; color:var(--muted); padding:60px 20px; font-style:italic}
+  footer{margin-top:44px; padding-top:16px; border-top:1px solid var(--rule);
+         font-size:12px; color:var(--faint); line-height:1.7}
+  footer b{color:var(--muted)}
+  details summary{cursor:pointer; color:var(--muted)}
+  .srcgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:3px 16px;
+           margin-top:10px; font-family:var(--mono); font-size:11px}
+  .bad{color:var(--warn)}
+  @media (max-width:560px){
+    article{grid-template-columns:1fr; gap:4px}
+    .time{padding-top:0}
+    h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="masthead">
+      <h1>Greek Economy <span>Watch</span></h1>
+      <div class="status"><span class="dot" id="dot"></span><span id="livelabel">live</span></div>
+    </div>
+  </header>
+
+  <div class="meta">
+    <span><b id="m-count">0</b> stories</span>
+    <span><b id="m-new">0</b> new</span>
+    <span>last <b id="m-window">7</b> days</span>
+    <span>updated <b id="m-updated">—</b></span>
+    <span><b id="m-sources">0</b> sources</span>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Filter headlines… (Greek or English)" autocomplete="off">
+    <label class="chip" style="cursor:pointer">
+      <input type="checkbox" id="newonly" style="vertical-align:-1px; margin-right:5px">new only
+    </label>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+
+  <footer>
+    <b>~</b> marks an approximate date. Those stories reach us through Google News, which reports
+    when it indexed an article rather than when the publisher ran it — Kathimerini, Capital.gr and
+    moneyreview.gr block direct feeds, so this is the trade for covering them at all.
+    Every other timestamp comes straight from the publisher.
+    <details id="srcbox"><summary>Source health</summary><div class="srcgrid" id="srclist"></div></details>
+  </footer>
+
+</div>
+
+<script>
+var DATA = __DATA_JSON__;
+
+var state = { topic: null, q: "", newonly: false };
+var $ = function(id){ return document.getElementById(id); };
+
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function dayLabel(iso){
+  if (!iso) return "Undated";
+  var d = new Date(iso), now = new Date();
+  var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var diff = Math.round((b - a) / 86400000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Yesterday";
+  return d.toLocaleDateString(undefined, { weekday:"long", day:"numeric", month:"long" });
+}
+
+function timeLabel(iso){
+  if (!iso) return "—";
+  return new Date(iso).toLocaleTimeString(undefined, { hour:"2-digit", minute:"2-digit" });
+}
+
+function ago(iso){
+  if (!iso) return "—";
+  var secs = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (secs < 90) return "just now";
+  if (secs < 3600) return Math.round(secs/60) + " min ago";
+  if (secs < 86400) return Math.round(secs/3600) + "h ago";
+  return Math.round(secs/86400) + "d ago";
+}
+
+function visible(){
+  var q = state.q.toLowerCase();
+  return DATA.items.filter(function(it){
+    if (state.topic && it.topics.indexOf(state.topic) === -1) return false;
+    if (state.newonly && !it.is_new) return false;
+    if (q && (it.title + " " + (it.summary||"") + " " + it.publisher).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+}
+
+function renderChips(){
+  var box = $("chips");
+  box.innerHTML = "";
+  var counts = {};
+  DATA.items.forEach(function(it){
+    it.topics.forEach(function(t){ counts[t] = (counts[t]||0) + 1; });
+  });
+
+  function chip(label, value, n){
+    var c = el("button", "chip");
+    c.setAttribute("aria-pressed", state.topic === value ? "true" : "false");
+    c.appendChild(document.createTextNode(label));
+    if (n != null){ var s = el("span","n",n); c.appendChild(s); }
+    c.onclick = function(){ state.topic = (state.topic === value) ? null : value; render(); };
+    return c;
+  }
+  box.appendChild(chip("All", null, DATA.items.length));
+  DATA.topics.forEach(function(t){
+    if (counts[t]) box.appendChild(chip(t, t, counts[t]));
+  });
+}
+
+function renderList(){
+  var list = $("list");
+  list.innerHTML = "";
+  var items = visible();
+
+  if (!items.length){
+    list.appendChild(el("div", "empty", "Nothing matches that filter."));
+    return;
+  }
+
+  var currentDay = null;
+  items.forEach(function(it){
+    var label = dayLabel(it.published);
+    if (label !== currentDay){
+      currentDay = label;
+      list.appendChild(el("div", "day", label));
+    }
+
+    var art = el("article", it.is_new ? "is-new" : "");
+
+    var when = el("div", it.approx_date ? "time approx" : "time",
+                  it.approx_date ? "~" : timeLabel(it.published));
+    art.appendChild(when);
+
+    var body = el("div");
+
+    var h = el("h2", "title");
+    var a = el("a", null, it.title);
+    a.href = it.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+    h.appendChild(a);
+    body.appendChild(h);
+
+    if (it.summary) body.appendChild(el("p", "summary", it.summary));
+
+    var tags = el("div", "tags");
+    if (it.is_new) tags.appendChild(el("span", "badge new", "new"));
+    if (it.approx_date) tags.appendChild(el("span", "badge approx", "approx date"));
+    it.topics.forEach(function(t){ tags.appendChild(el("span", "tag", t)); });
+    var pubs = (it.seen_in && it.seen_in.length > 1) ? it.seen_in.join(" · ") : it.publisher;
+    tags.appendChild(el("span", "pub", pubs));
+    body.appendChild(tags);
+
+    art.appendChild(body);
+    list.appendChild(art);
+  });
+}
+
+function renderMeta(){
+  $("m-count").textContent   = DATA.items.length;
+  $("m-new").textContent     = DATA.items.filter(function(i){ return i.is_new; }).length;
+  $("m-window").textContent  = DATA.window_days;
+  $("m-updated").textContent = ago(DATA.generated);
+
+  var ids = Object.keys(DATA.sources || {});
+  var good = ids.filter(function(k){
+    var s = DATA.sources[k].status;
+    return s === "ok" || s === "cached";
+  });
+  $("m-sources").textContent = good.length + "/" + ids.length;
+
+  var box = $("srclist");
+  box.innerHTML = "";
+  ids.forEach(function(k){
+    var s = DATA.sources[k];
+    var ok = s.status === "ok" || s.status === "cached";
+    var row = el("div", ok ? "" : "bad",
+                 (ok ? "✓ " : "! ") + k + "  " + s.kept + "/" + s.fetched +
+                 (ok ? "" : "  " + s.status));
+    box.appendChild(row);
+  });
+}
+
+function render(){ renderChips(); renderList(); renderMeta(); }
+
+/* ---- live updating -------------------------------------------------------
+   The page re-fetches data.json on a timer. Served over http(s) that makes it
+   genuinely live: the scheduled scan rewrites data.json and this picks it up
+   with no clicking. Opened straight off disk (file://) the fetch is blocked by
+   the browser, so it quietly falls back to the snapshot baked in above.      */
+
+function setLive(on, label){
+  $("dot").className = on ? "dot" : "dot off";
+  $("livelabel").textContent = label || (on ? "live" : "snapshot");
+}
+
+var pollFailures = 0;
+
+function poll(){
+  if (location.protocol === "file:"){ setLive(false, "snapshot"); return; }
+  fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(fresh){
+      pollFailures = 0;
+      setLive(true, "live");
+      if (fresh.generated !== DATA.generated){
+        DATA = fresh;
+        render();
+      }
+    })
+    .catch(function(){
+      pollFailures++;
+      if (pollFailures > 2) setLive(false, "stale");
+    });
+}
+
+$("q").oninput = function(){ state.q = this.value; renderList(); };
+$("newonly").onchange = function(){ state.newonly = this.checked; renderList(); };
+
+render();
+setLive(location.protocol !== "file:", location.protocol === "file:" ? "snapshot" : "live");
+setInterval(poll, 120000);
+setInterval(function(){ $("m-updated").textContent = ago(DATA.generated); }, 30000);
+poll();
+</script>
+</body>
+</html>

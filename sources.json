@@ -1,0 +1,212 @@
+{
+  "title": "Greek Economy Watch",
+
+  "_comment_sources": [
+    "gate controls what survives from each feed:",
+    "  trusted      - business desk, keep everything",
+    "  econ         - general news site, must hit an economy term",
+    "  greece       - international feed, must mention Greece",
+    "  greece+econ  - must do both",
+    "Every url here was probed and returned a live, current feed.",
+    "Kathimerini, Capital.gr and moneyreview.gr block direct RSS (403/timeout),",
+    "so they arrive via Google News instead - their dates are approximate."
+  ],
+
+  "sources": [
+    { "id": "naftemporiki",     "publisher": "Ναυτεμπορική",      "lang": "el", "gate": "econ",    "url": "https://www.naftemporiki.gr/feed/" },
+    { "id": "naftemporiki-fin", "publisher": "Ναυτεμπορική",      "lang": "el", "gate": "trusted", "url": "https://www.naftemporiki.gr/finance/feed/" },
+    { "id": "insider",          "publisher": "Insider.gr",        "lang": "el", "gate": "econ",    "url": "https://www.insider.gr/rss.xml" },
+    { "id": "mononews",         "publisher": "Mononews",          "lang": "el", "gate": "econ",    "url": "https://www.mononews.gr/feed" },
+    { "id": "ot",               "publisher": "Οικ. Ταχυδρόμος",   "lang": "el", "gate": "econ",    "url": "https://www.ot.gr/feed/" },
+    { "id": "newmoney",         "publisher": "Newmoney",          "lang": "el", "gate": "econ",    "url": "https://www.newmoney.gr/feed/" },
+    { "id": "powergame",        "publisher": "Powergame",         "lang": "el", "gate": "econ",    "url": "https://www.powergame.gr/feed/" },
+
+    { "id": "in-gr",            "publisher": "in.gr",             "lang": "el", "gate": "econ",    "url": "https://www.in.gr/feed/" },
+    { "id": "tanea",            "publisher": "Τα Νέα",            "lang": "el", "gate": "econ",    "url": "https://www.tanea.gr/feed/" },
+    { "id": "tovima",           "publisher": "Το Βήμα",           "lang": "el", "gate": "econ",    "url": "https://www.tovima.gr/feed/" },
+    { "id": "protothema",       "publisher": "Πρώτο Θέμα",        "lang": "el", "gate": "econ",    "url": "https://www.protothema.gr/rss" },
+    { "id": "greekreporter",    "publisher": "Greek Reporter",    "lang": "en", "gate": "econ",    "url": "https://greekreporter.com/feed/" },
+
+    { "id": "ft-greece",        "publisher": "Financial Times",   "lang": "en", "gate": "trusted", "url": "https://www.ft.com/greece?format=rss" },
+    { "id": "ft-eurozone",      "publisher": "Financial Times",   "lang": "en", "gate": "greece",  "url": "https://www.ft.com/eurozone-economy?format=rss" },
+    { "id": "ecb",              "publisher": "ECB",               "lang": "en", "gate": "trusted", "foreign_ok": true, "url": "https://www.ecb.europa.eu/rss/press.html" },
+    { "id": "ec-news",          "publisher": "European Commission","lang": "en","gate": "greece",  "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en" },
+
+    { "id": "gn-kathimerini-en","publisher": "eKathimerini",      "lang": "en", "gate": "econ",    "url": "https://news.google.com/rss/search?q=site:ekathimerini.com+economy+when:14d&hl=en-US&gl=US&ceid=US:en" },
+    { "id": "gn-kathimerini",   "publisher": "Καθημερινή",        "lang": "el", "gate": "econ",    "url": "https://news.google.com/rss/search?q=site:kathimerini.gr+when:14d&hl=el&gl=GR&ceid=GR:el" },
+    { "id": "gn-capital",       "publisher": "Capital.gr",        "lang": "el", "gate": "econ",    "url": "https://news.google.com/rss/search?q=site:capital.gr+when:14d&hl=el&gl=GR&ceid=GR:el" },
+    { "id": "gn-moneyreview",   "publisher": "MoneyReview",       "lang": "el", "gate": "econ",    "url": "https://news.google.com/rss/search?q=site:moneyreview.gr+when:14d&hl=el&gl=GR&ceid=GR:el" },
+    { "id": "gn-elstat",        "publisher": "ΕΛΣΤΑΤ (via press)","lang": "el", "gate": "econ",    "url": "https://news.google.com/rss/search?q=%CE%95%CE%9B%CE%A3%CE%A4%CE%91%CE%A4+when:14d&hl=el&gl=GR&ceid=GR:el" },
+    { "id": "gn-bog",           "publisher": "ΤτΕ (via press)",   "lang": "el", "gate": "econ",    "url": "https://news.google.com/rss/search?q=%22%CE%A4%CF%81%CE%AC%CF%80%CE%B5%CE%B6%CE%B1+%CF%84%CE%B7%CF%82+%CE%95%CE%BB%CE%BB%CE%AC%CE%B4%CE%BF%CF%82%22+when:14d&hl=el&gl=GR&ceid=GR:el" },
+    { "id": "gn-reuters",       "publisher": "Reuters",           "lang": "en", "gate": "greece",  "url": "https://news.google.com/rss/search?q=greece+economy+site:reuters.com+when:14d&hl=en-US&gl=US&ceid=US:en" },
+    { "id": "gn-greek-economy", "publisher": "International",     "lang": "en", "gate": "greece",  "url": "https://news.google.com/rss/search?q=%22greek+economy%22+when:14d&hl=en-US&gl=US&ceid=US:en" }
+  ],
+
+  "_comment_terms": [
+    "Terms are STEMS, matched at a word start, against accent-folded text.",
+    "So οικονομ catches οικονομία, οικονομίας, οικονομικός and ΟΙΚΟΝΟΜΙΑ.",
+    "Prefix '=' forces a whole-word match (needed for short all-caps acronyms",
+    "like ΕΚΤ, which would otherwise match εκτός and έκταση).",
+    "Prefix 're:' passes a raw regular expression."
+  ],
+
+  "economy_terms": [
+    "οικονομ", "=ΑΕΠ", "αναπτυξ", "υφεσ", "ανακαμψ", "πληθωρισμ", "ακριβει",
+    "χρεο", "ομολογο", "ελλειμμ", "πλεονασμ", "προυπολογισμ", "δημοσιονομ",
+    "εσοδ", "δαπαν", "φορο", "=ΑΑΔΕ", "=ΦΠΑ",
+    "τραπεζ", "δανει", "καταθεσ", "επιτοκι", "πιστωτικ", "ρευστοτητ",
+    "επενδυσ", "επενδυτ", "κεφαλαι", "χρηματιστηρι", "μετοχ", "αποδοσ",
+    "ανεργ", "απασχολησ", "μισθ", "εργαζομεν", "συνταξ", "ασφαλιστικ", "επιδομ",
+    "εξαγωγ", "εισαγωγ", "εμπορι", "λιανικ", "καταναλωτ", "παραγωγ", "βιομηχαν",
+    "τουρισμ", "ξενοδοχ", "ναυτιλι", "λιμαν", "ακινητ", "στεγασ", "ενοικι",
+    "ενεργει", "ρευμα", "πετρελαι", "ανανεωσιμ", "κοστ", "τιμολογι",
+    "επιχειρησ", "εταιρει", "εξαγορ", "συγχωνευσ", "ιδιωτικοποιησ",
+    "αξιολογησ", "αναβαθμισ", "υποβαθμισ", "μεταρρυθμισ",
+    "=ΕΚΤ", "=ΔΝΤ", "=ΟΟΣΑ", "=ΕΛΣΤΑΤ", "ευρωζων", "ευρωπαικη επιτροπη",
+    "=ευρώ", "moody", "fitch", "dbrs", "scope ratings",
+
+    "economy", "economic", "=gdp", "growth", "recession", "inflation",
+    "deficit", "surplus", "budget", "fiscal", "debt", "bond", "yield",
+    "rating", "upgrade", "downgrade", "bank", "loan", "credit", "deposit",
+    "unemployment", "employment", "wage", "labour", "labor", "pension",
+    "tax", "vat", "invest", "market", "stocks", "shares", "export", "import",
+    "tourism", "shipping", "energy", "property", "housing", "trade",
+    "=ecb", "=imf", "=oecd", "eurozone", "euro area"
+  ],
+
+  "greece_terms": [
+    "ελλαδ", "ελλην", "αθην", "greece", "greek", "athens", "hellenic", "=ΕΛΛΑΣ",
+    "=ΕΛΣΤΑΤ", "=ΑΑΔΕ", "=ΕΦΚΑ", "=ΔΕΗ", "=ΟΠΑΠ", "=ΟΤΕ", "=ΧΑ", "=ΚΕΠΕ", "=ΙΟΒΕ",
+    "μητσοτακ", "πιερρακακ", "χατζηδακ", "=ΤτΕ", "=ΓΣΕΕ", "=ΣΕΒ", "=ΤΑΙΠΕΔ"
+  ],
+
+  "_comment_greece": [
+    "Deliberately NOT here: βουλή and κυβέρνηση. Both are far too generic -",
+    "'Βουλή των Λόρδων' read as a Greek signal and let British politics through",
+    "the foreign filter. Keep this list to names and acronyms that are Greek and",
+    "nothing else."
+  ],
+
+  "_comment_foreign": [
+    "Greek outlets prefix foreign stories with the country - 'ΗΠΑ:', 'Τουρκία:', 'Γαλλία:'.",
+    "A headline carrying one of these is dropped UNLESS the item also mentions Greece,",
+    "so a tariff or ECB story that actually touches Greece still comes through.",
+    "Matched against the headline only, not the summary, to avoid passing mentions.",
+    "Cyprus is deliberately absent - Greek outlets treat it as in-scope and so do we.",
+    "Set \"foreign_ok\": true on a source to exempt it (the ECB feed is, by design)."
+  ],
+
+  "foreign_terms": [
+    "=ΗΠΑ", "αμερικαν", "ουασιγκτον", "τραμπ", "wall street", "nasdaq", "=Fed",
+    "dow jones", "federal reserve", "united states", "=u.s.",
+    "τουρκι", "ερντογαν", "αγκυρα", "turkey",
+    "γαλλι", "france", "γερμανι", "germany", "βρετανι", "britain", "λονδιν", "αγγλι", "england", "σκωτι",
+    "ιταλι", "italy", "ισπανι", "spain", "πορτογαλι", "ιρλανδι", "ολλανδι",
+    "βελγι", "πολωνι", "αυστρι", "σουηδι", "ελβετι", "δανι", "νορβηγι", "φινλανδι",
+    "=Κίνα", "κινεζικ", "china", "ρωσι", "russia", "πουτιν", "ουκρανι", "ukraine",
+    "ιραν", "iran", "ισραηλ", "israel", "ινδι", "india", "ιαπωνι", "japan",
+    "βραζιλι", "brazil", "αργεντιν", "μεξικ", "καναδα", "canada", "αυστραλι",
+    "κορεα", "korea", "βιετναμ", "αιγυπτ", "egypt", "λιβυ", "συρι", "σαουδικ",
+    "κοσοβ", "kosovo", "αλβανι", "albania", "σερβι", "serbia", "βουλγαρι",
+    "ρουμανι", "σκοπι", "βορεια μακεδονι", "ουγγαρι", "τσεχι", "σλοβακ", "σλοβενι",
+    "=ΟΠΕΚ", "=OPEC"
+  ],
+
+  "exclude": [
+    "ποδοσφαιρ", "μπασκετ", "παναθηναικ", "ολυμπιακ", "=ΑΕΚ", "=ΠΑΟΚ",
+    "super league", "προπονητ", "ματς", "γκολ", "πρωταθλημ", "euroleague",
+    "μεταγραφ", "φιλαθλ", "γηπεδ", "=ΟΦΗ", "=ΠΑΣ", "σουπερ λιγκ", "ποδοσφαιριστ",
+    "=Άρης", "=ΠΑΕ", "=ΚΑΕ", "αθλητικ",
+    "ζωδι", "ωροσκοπ", "survivor", "big brother", "σεναρι",
+    "re:\\|\\s*stock price", "stock price & latest news", "=quote page"
+  ],
+
+  "topics": [
+    {
+      "name": "Macro & growth",
+      "any": ["=ΑΕΠ", "αναπτυξ", "υφεσ", "ανακαμψ", "ρυθμος αναπτυξ", "προβλεψ",
+              "=gdp", "growth", "recession", "forecast", "outlook", "expansion",
+              "παραγωγικοτητ", "ανταγωνιστικοτητ", "productivity", "competitiveness",
+              "οικονομικο κλιμα", "δεικτης οικονομικ", "sentiment"]
+    },
+    {
+      "name": "Fiscal & debt",
+      "any": ["προυπολογισμ", "δημοσιονομ", "ελλειμμ", "πλεονασμ", "χρεο", "ομολογο",
+              "αποπληρωμ", "εσοδ", "δαπαν", "κρατικος προυπολογισμ",
+              "budget", "fiscal", "deficit", "surplus", "debt", "bond", "borrowing"]
+    },
+    {
+      "name": "Ratings",
+      "any": ["αξιολογησ", "αναβαθμισ", "υποβαθμισ", "επενδυτικη βαθμιδ", "οικος αξιολογησ",
+              "moody", "fitch", "dbrs", "scope ratings", "standard & poor",
+              "credit rating", "investment grade", "upgrade", "downgrade"]
+    },
+    {
+      "name": "Inflation & cost of living",
+      "any": ["πληθωρισμ", "ακριβει", "δεικτης τιμων", "τιμες καταναλωτ", "καλαθι",
+              "ανατιμησ", "inflation", "=cpi", "cost of living", "price index", "prices"]
+    },
+    {
+      "name": "Banks & credit",
+      "any": ["τραπεζ", "δανει", "κοκκιν δανει", "=NPL", "πιστωτικ", "καταθεσ",
+              "επιτοκι", "ρευστοτητ", "bank", "loan", "credit", "deposit",
+              "interest rate", "lending", "mortgage"]
+    },
+    {
+      "name": "Markets",
+      "any": ["χρηματιστηρι", "μετοχ", "γενικος δεικτης", "=ΧΑ", "athex", "αποδοσ",
+              "market", "stocks", "shares", "equities", "yield", "index", "bourse",
+              "κρυπτονομισμ", "crypto", "bitcoin", "wall street"]
+    },
+    {
+      "name": "Labour & wages",
+      "any": ["ανεργ", "απασχολησ", "μισθ", "κατωτατος μισθ", "συλλογικ συμβασ",
+              "εργαζομεν", "αγορα εργασ", "απεργ",
+              "unemployment", "employment", "wage", "salary", "labour", "labor",
+              "jobs", "workforce", "strike"]
+    },
+    {
+      "name": "Pensions & welfare",
+      "any": ["συνταξ", "ασφαλιστικ", "επιδομ", "κοινωνικ πολιτικ", "=ΕΦΚΑ",
+              "pension", "social security", "benefit", "welfare"]
+    },
+    {
+      "name": "Tax",
+      "any": ["φορο", "φορολογ", "=ΑΑΔΕ", "=ΦΠΑ", "φοροδιαφυγ", "τεκμηρι",
+              "tax", "=vat", "taxation", "evasion"]
+    },
+    {
+      "name": "Energy",
+      "any": ["ενεργει", "ρευμα", "φυσικο αεριο", "ηλεκτρικ", "πετρελαι",
+              "ανανεωσιμ", "τιμολογι ρευματ", "=ΔΕΗ", "=ΔΕΠΑ", "=ΑΔΜΗΕ",
+              "energy", "gas", "electricity", "power", "renewables", "oil", "grid"]
+    },
+    {
+      "name": "Tourism & shipping",
+      "any": ["τουρισμ", "ξενοδοχ", "αφιξ", "ναυτιλι", "λιμαν", "κρουαζιερ",
+              "ακτοπλο", "αεροδρομι",
+              "tourism", "tourist", "hotel", "arrivals", "shipping", "port",
+              "cruise", "ferries", "airport"]
+    },
+    {
+      "name": "Investment & business",
+      "any": ["επενδυσ", "επενδυτ", "εξαγορ", "συγχωνευσ", "ταμειο ανακαμψ",
+              "επιχειρησ", "εταιρει", "επιχειρηματικ", "ιδιωτικοποιησ", "κεφαλαι",
+              "invest", "recovery fund", "acquisition", "merger", "takeover",
+              "business", "company", "startup", "funding round",
+              "συμφωνι", "deal", "stake", "ποσοστο", "επενδυτικο σχεδιο", "χρηματοδοτησ"]
+    },
+    {
+      "name": "Property",
+      "any": ["ακινητ", "στεγασ", "ενοικι", "κατοικι", "κτηματαγορ", "golden visa",
+              "real estate", "housing", "property", "rent", "mortgage market"]
+    },
+    {
+      "name": "EU & ECB",
+      "any": ["=ΕΚΤ", "ευρωζων", "λαγκαρντ", "κομισιον", "ευρωπαικη επιτροπη",
+              "=ΔΝΤ", "=ΟΟΣΑ", "eurogroup", "βρυξελλ",
+              "=ecb", "lagarde", "eurozone", "euro area", "european commission",
+              "=imf", "=oecd", "brussels", "european council"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Built output - the Action rebuilds this every run
+out/
+
+# "Seen before" marks. Kept in the Actions cache between runs, not in git:
+# it changes every scan and would bloat the history for no benefit.
+state.json
+
+health.txt
+__pycache__/
+*.pyc
